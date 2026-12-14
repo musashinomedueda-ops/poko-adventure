@@ -70,7 +70,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .mu{background:#3d4380;border-radius:22px;padding:0 16px;min-height:44px;font-size:15px;font-weight:800;margin-left:auto}
 .mu[aria-pressed=false]{opacity:.6}
 .modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 4px 12px}.modes span{font-size:14px;opacity:.75;margin-right:4px}.modes .mu{margin:0}
-.new{background:linear-gradient(#ffd36a,#f0a030);color:#3a2306}.ura,.dark{background:#6a1d4f}.boss{background:#2f5a8a}.king{background:#a8641a}
+.new{background:linear-gradient(#ffd36a,#f0a030);color:#3a2306}.new.ura4{background:linear-gradient(#ff8ac0,#c0407e);color:#fff}.modes span{min-width:5.5em}.ura,.dark{background:#6a1d4f}.boss{background:#2f5a8a}.king{background:#a8641a}
 .keys{margin:14px 4px 0;font-size:14px;opacity:.75}
 @media(hover:hover) and (pointer:fine){.pad{display:none}}
 
@@ -79,7 +79,8 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 <body>
 <main>
 <header><div class="logo"><img id="emb" alt=""><div><h1>ポコのぼうけん</h1><p class="en">POKO'S ADVENTURE</p></div></div><button id="mu" class="mu" aria-pressed="true">♪ 音楽 オン</button><p>きつねのポコと、夕焼けの森をかけぬけよう</p></header>
-<nav class="modes"><span>すぐ遊ぶ</span><button id="new" class="mu new">▶ 1面から</button><button id="ura" class="mu ura" hidden>うら面から</button><button class="mu boss" data-b="2">ボス戦：おおコウモリ</button><button class="mu boss" data-b="3">ボス戦：ゆきだるま大王</button><button class="mu boss dark" data-b="4">ボス戦：やみゆきだるま</button><button class="mu boss king" data-b="5">ボス戦：大ボス</button></nav>
+<nav class="modes"><span>面をえらぶ</span><button class="mu new" data-s="1">▶ 1面から</button><button class="mu new" data-s="2">2面から</button><button class="mu new" data-s="3">3面から</button><button class="mu new ura4" data-s="4">4面（うら）から</button></nav>
+<nav class="modes"><span>ボス戦</span><button class="mu boss" data-b="2">おおコウモリ</button><button class="mu boss" data-b="3">ゆきだるま大王</button><button class="mu boss dark" data-b="4">やみゆきだるま</button><button class="mu boss king" data-b="5">大ボス</button></nav>
 <div class="shell">
 <canvas id="c" aria-label="ゲーム画面"></canvas>
 <div class="pad" aria-label="コントローラー">
@@ -90,7 +91,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </div>
 </div>
 </div>
-<p class="keys">操作：← → で移動、スペース（または ↑・Z）でジャンプ、X か Shift を押しながらでダッシュ、Enter（または P）でポーズ、M で音楽のオン・オフ。スマホは画面下のコントローラーで、十字キーで移動（上でジャンプ）、Aでジャンプ、Bを押しながらでダッシュ、STARTでポーズ、SELECTで音楽のオン・オフ。長く押すほど高く跳びます。箱を下からたたくと宝石、ベリーを取ると大きくなって石のブロックをこわせます。トゲのある敵はふめません。2面のどうくつでは、動く足場に乗って大きな穴をこえましょう。最後に出るおおコウモリは、急降下して地面すれすれを飛んだところをふみましょう（4回）。3面の雪山は氷の床がすべり、つららが落ちてきます。最後のゆきだるま大王は3回ふむと倒せます。3面をクリアすると、最強コースの「うら面」に挑戦できます。うら面のあとは最終決戦。大ボスは8回ふむと倒せます。着地の衝撃波はジャンプでよけましょう。必殺技「ゴールドプレス」は、地面の影から離れてよけ、目を回しているあいだにふむのがコツです。上の「1面から」ボタンを押すと、いつでも最初から遊べます。「ボス戦」ボタンを押すと、ボスとだけ戦えます（大きいポコから始まり、倒すまでの時間を記録します）。</p>
+<p class="keys">操作：← → で移動、スペース（または ↑・Z）でジャンプ、X か Shift を押しながらでダッシュ、Enter（または P）でポーズ、M で音楽のオン・オフ。スマホは画面下のコントローラーで、十字キーで移動（上でジャンプ）、Aでジャンプ、Bを押しながらでダッシュ、STARTでポーズ、SELECTで音楽のオン・オフ。長く押すほど高く跳びます。箱を下からたたくと宝石、ベリーを取ると大きくなって石のブロックをこわせます。トゲのある敵はふめません。2面のどうくつでは、動く足場に乗って大きな穴をこえましょう。最後に出るおおコウモリは、急降下して地面すれすれを飛んだところをふみましょう（4回）。3面の雪山は氷の床がすべり、つららが落ちてきます。最後のゆきだるま大王は3回ふむと倒せます。3面をクリアすると、最強コースの「うら面」に挑戦できます。うら面のあとは最終決戦。大ボスは8回ふむと倒せます。着地の衝撃波はジャンプでよけましょう。必殺技「ゴールドプレス」は、地面の影から離れてよけ、目を回しているあいだにふむのがコツです。上の「1面から」〜「4面（うら）から」のボタンで、好きな面から遊べます。「ボス戦」ボタンを押すと、ボスとだけ戦えます（大きいポコから始まり、倒すまでの時間を記録します）。</p>
 </main>
 <script>
 {
@@ -515,10 +516,8 @@ const mb=document.getElementById('mu');
 function showMu(){mb.textContent=mus.on?'♪ 音楽 オン':'♪ 音楽 オフ';mb.setAttribute('aria-pressed',mus.on)}
 function toggleMu(){initAudio();mus.on=!mus.on;try{localStorage.setItem('poko-music',mus.on?'on':'off')}catch(e){}showMu()}
 mb.addEventListener('click',()=>{toggleMu();mb.blur()});showMu();
-document.getElementById('new').addEventListener('click',e=>{initAudio();e.currentTarget.blur();newGame()});
-const ub=document.getElementById('ura');
-try{ub.hidden=localStorage.getItem('poko-ura')!=='1'}catch(e){}
-ub.addEventListener('click',()=>{initAudio();ub.blur();bossMode=false;stage=4;retry()});
+for(const b of document.querySelectorAll('.new'))b.addEventListener('click',()=>{initAudio();b.blur();bossMode=false;stage=+b.dataset.s;retry()});
+const ub={hidden:true};
 for(const b of document.querySelectorAll('.boss'))b.addEventListener('click',()=>{initAudio();b.blur();bossMode=true;stage=+b.dataset.b;retry()});
 addEventListener('keydown',e=>{if(e.code==='KeyM')toggleMu()});
 
@@ -901,7 +900,6 @@ function drawTitle(){
   g.font='800 8px '+FR;g.textAlign='center';g.textBaseline='top';g.fillStyle='#7ff0dc';g.fillText('P O K O ’ S   A D V E N T U R E',W/2,89.5);
   if(tick%60<44){g.fillStyle=lg(g,0,112,0,128,[[0,'#ffe08a'],[1,'#e08a20']]);RR(g,W/2-62,112,124,16,8);g.font='800 9px '+FR;g.fillStyle='#3a1a04';g.fillText('タップ／スペースでスタート',W/2,115.5)}
   txt('ハイスコア '+String(best).padStart(6,'0'),W/2,138,8.5,'#9ff3e6','center');
-  if(!ub.hidden)txt('うら面：解放ずみ（右上のボタンから）',W/2,154,7.5,'#ff9ac8','center');
 }
 const EMB=mk(64,64,3,c=>{
   c.fillStyle=rgd(c,32,32,31,'#4a52a0','#12142e');E(c,32,32,30,30);
