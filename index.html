@@ -70,7 +70,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .mu{background:#3d4380;border-radius:22px;padding:0 16px;min-height:44px;font-size:15px;font-weight:800;margin-left:auto}
 .mu[aria-pressed=false]{opacity:.6}
 .modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 4px 12px}.modes span{font-size:14px;opacity:.75;margin-right:4px}.modes .mu{margin:0}
-.new{background:linear-gradient(#ffd36a,#f0a030);color:#3a2306}.new.ura4{background:linear-gradient(#ff8ac0,#c0407e);color:#fff}.modes span{min-width:5.5em}.ura,.dark{background:#6a1d4f}.boss{background:#2f5a8a}.king{background:#a8641a}
+.new{background:linear-gradient(#ffd36a,#f0a030);color:#3a2306}.new.ura4{background:linear-gradient(#ff8ac0,#c0407e);color:#fff}.new.fin5{background:linear-gradient(#c0392b,#6e1414);color:#ffe9b0}.modes span{min-width:5.5em}.ura,.dark{background:#6a1d4f}.boss{background:#2f5a8a}.king{background:#a8641a}
 .keys{margin:14px 4px 0;font-size:14px;opacity:.75}
 @media(hover:hover) and (pointer:fine){.pad{display:none}}
 
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 <body>
 <main>
 <header><div class="logo"><img id="emb" alt=""><div><h1>ポコのぼうけん</h1><p class="en">POKO'S ADVENTURE</p></div></div><button id="mu" class="mu" aria-pressed="true">♪ 音楽 オン</button><p>きつねのポコと、夕焼けの森をかけぬけよう</p></header>
-<nav class="modes"><span>面をえらぶ</span><button class="mu new" data-s="1">▶ 1面から</button><button class="mu new" data-s="2">2面から</button><button class="mu new" data-s="3">3面から</button><button class="mu new ura4" data-s="4">4面（うら）から</button></nav>
+<nav class="modes"><span>面をえらぶ</span><button class="mu new" data-s="1">▶ 1面から</button><button class="mu new" data-s="2">2面から</button><button class="mu new" data-s="3">3面から</button><button class="mu new ura4" data-s="4">4面（うら）から</button><button class="mu new fin5" data-s="5">5面（最終決戦）から</button></nav>
 <nav class="modes"><span>ボス戦</span><button class="mu boss" data-b="2">おおコウモリ</button><button class="mu boss" data-b="3">ゆきだるま大王</button><button class="mu boss dark" data-b="4">やみゆきだるま</button><button class="mu boss king" data-b="5">大ボス</button></nav>
 <div class="shell">
 <canvas id="c" aria-label="ゲーム画面"></canvas>
@@ -91,7 +91,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </div>
 </div>
 </div>
-<p class="keys">操作：← → で移動、スペース（または ↑・Z）でジャンプ、X か Shift を押しながらでダッシュ、Enter（または P）でポーズ、M で音楽のオン・オフ。スマホは画面下のコントローラーで、十字キーで移動（上でジャンプ）、Aでジャンプ、Bを押しながらでダッシュ、STARTでポーズ、SELECTで音楽のオン・オフ。長く押すほど高く跳びます。箱を下からたたくと宝石、ベリーを取ると大きくなって石のブロックをこわせます。トゲのある敵はふめません。2面のどうくつでは、動く足場に乗って大きな穴をこえましょう。最後に出るおおコウモリは、急降下して地面すれすれを飛んだところをふみましょう（4回）。3面の雪山は氷の床がすべり、つららが落ちてきます。最後のゆきだるま大王は3回ふむと倒せます。3面をクリアすると、最強コースの「うら面」に挑戦できます。うら面のあとは最終決戦。大ボスは8回ふむと倒せます。着地の衝撃波はジャンプでよけましょう。必殺技「ゴールドプレス」は、地面の影から離れてよけ、目を回しているあいだにふむのがコツです。上の「1面から」〜「4面（うら）から」のボタンで、好きな面から遊べます。「ボス戦」ボタンを押すと、ボスとだけ戦えます（大きいポコから始まり、倒すまでの時間を記録します）。</p>
+<p class="keys">操作：← → で移動、スペース（または ↑・Z）でジャンプ、X か Shift を押しながらでダッシュ、Enter（または P）でポーズ、M で音楽のオン・オフ。スマホは画面下のコントローラーで、十字キーで移動（上でジャンプ）、Aでジャンプ、Bを押しながらでダッシュ、STARTでポーズ、SELECTで音楽のオン・オフ。長く押すほど高く跳びます。箱を下からたたくと宝石、ベリーを取ると大きくなって石のブロックをこわせます。トゲのある敵はふめません。2面のどうくつでは、動く足場に乗って大きな穴をこえましょう。最後に出るおおコウモリは、急降下して地面すれすれを飛んだところをふみましょう（4回）。3面の雪山は氷の床がすべり、つららが落ちてきます。最後のゆきだるま大王は3回ふむと倒せます。3面をクリアすると、最強コースの「うら面」に挑戦できます。うら面のあとは最終決戦。大ボスは8回ふむと倒せます。着地の衝撃波はジャンプでよけましょう。必殺技「ゴールドプレス」は、地面の影から離れてよけ、目を回しているあいだにふむのがコツです。上の「1面から」〜「5面（最終決戦）から」のボタンで、好きな面から遊べます。「ボス戦」ボタンを押すと、ボスとだけ戦えます（大きいポコから始まり、倒すまでの時間を記録します）。</p>
 </main>
 <script>
 {
